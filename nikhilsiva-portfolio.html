@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ═══════════════════════════════════════════════
+       SEO META TAGS — Lighthouse SEO Audit targets
+  ═══════════════════════════════════════════════ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Primary SEO -->
+  <title>Nikhil Siva — Software Developer & Engineer</title>
+  <meta name="description" content="Personal portfolio of Nikhil Siva — a software developer and engineer specialising in full-stack web development, clean architecture, and modern technology. Based in Chennai, India." />
+  <meta name="author" content="Nikhil Siva" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://nikhilsiva.dev/" />
+
+  <!-- Open Graph (Social sharing) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nikhilsiva.dev/" />
+  <meta property="og:title" content="Nikhil Siva — Software Developer & Engineer" />
+  <meta property="og:description" content="Portfolio of Nikhil Siva — full-stack developer, engineer, and problem-solver based in Coimbatore, India." />
+  <meta property="og:image" content="https://nikhilsiva.dev/og-image.jpg" />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nikhil Siva — Software Developer" />
+  <meta name="twitter:description" content="Portfolio of Nikhil Siva — full-stack developer based in Chennai, India." />
+  <meta name="twitter:image" content="https://nikhilsiva.dev/og-image.jpg" />
+
+  <!-- Structured Data (JSON-LD) for Google -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nikhil Siva",
+    "url": "https://nikhilsiva.dev",
+    "sameAs": ["https://www.linkedin.com/in/nikhilsiva457"],
+    "jobTitle": "Software Developer",
+    "worksFor": { "@type": "Organization", "name": "Open to Opportunities" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" }
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <!-- ═══════════════════════════════════════════
+       STYLES
+  ═══════════════════════════════════════════ -->
+  <style>
+    /* ── Reset & Root ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0a0a0f;
+      --surface:   #13131c;
+      --surface2:  #1c1c2a;
+      --border:    rgba(255,255,255,0.08);
+      --accent:    #7c6aff;
+      --accent2:   #c084fc;
+      --text:      #e8e8f0;
+      --muted:     #8b8ba7;
+      --white:     #ffffff;
+      --font-head: 'Syne', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius:    12px;
+      --max-w:     1100px;
+      --nav-h:     68px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── Skip Link (WCAG 2.4.1) ── */
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 1rem;
+      background: var(--accent);
+      color: var(--white);
+      padding: 0.5rem 1rem;
+      border-radius: 0 0 var(--radius) var(--radius);
+      font-weight: 600;
+      z-index: 9999;
+      text-decoration: none;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ── Focus Visible (WCAG 2.4.7) ── */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* ── Typography ── */
+    h1, h2, h3, h4 {
+      font-family: var(--font-head);
+      line-height: 1.15;
+      color: var(--white);
+    }
+    h1 { font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 800; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; }
+    h3 { font-size: 1.15rem; font-weight: 600; }
+    p  { color: var(--text); }
+    a  { color: var(--accent); text-decoration: underline; }
+    a:hover { color: var(--accent2); }
+
+    /* ── Layout helpers ── */
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .section {
+      padding: 5rem 0;
+    }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ═══════════════════════════════
+       NAVIGATION
+    ═══════════════════════════════ */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      font-family: var(--font-head);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+    .nav-brand:hover { color: var(--accent2); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    nav a {
+      display: block;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: color 0.2s, background 0.2s;
+    }
+    nav a:hover,
+    nav a[aria-current="page"] {
+      color: var(--white);
+      background: var(--surface2);
+    }
+
+    /* Mobile nav toggle */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.3rem;
+      line-height: 1;
+    }
+
+    @media (max-width: 640px) {
+      .nav-toggle { display: block; }
+      nav {
+        display: none;
+        position: absolute;
+        top: var(--nav-h);
+        left: 0; right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        padding: 1rem 1.5rem;
+      }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; gap: 0.1rem; }
+    }
+
+    /* ═══════════════════════════════
+       PAGE SECTIONS (shown/hidden)
+    ═══════════════════════════════ */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ═══════════════════════════════
+       HERO — HOME
+    ═══════════════════════════════ */
+    .hero {
+      padding: 7rem 0 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-30%);
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(124,106,255,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(124,106,255,0.1);
+      border: 1px solid rgba(124,106,255,0.25);
+      border-radius: 100px;
+      padding: 0.3rem 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      margin-bottom: 1.2rem;
+      max-width: 760px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-desc {
+      max-width: 540px;
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+      line-height: 1.8;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.6rem;
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+      text-decoration: none;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: #6b58f0; color: var(--white); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      background: var(--surface2);
+      border-color: rgba(255,255,255,0.18);
+      color: var(--white);
+    }
+
+    /* ── Tech pills ── */
+    .tech-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 3rem;
+    }
+
+    .tech-pill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    /* ═══════════════════════════════
+       STATS BAR
+    ═══════════════════════════════ */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-top: 4rem;
+    }
+
+    .stat-item {
+      padding: 1.8rem 1.5rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: var(--font-head);
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--white);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    /* ═══════════════════════════════
+       ABOUT PAGE
+    ═══════════════════════════════ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    .avatar-block {
+      position: sticky;
+      top: calc(var(--nav-h) + 2rem);
+    }
+
+    .avatar-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--surface2);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .avatar-initials {
+      font-family: var(--font-head);
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .avatar-placeholder p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .social-links a {
+      flex: 1;
+      text-align: center;
+      padding: 0.6rem;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .social-links a:hover { color: var(--white); border-color: var(--accent); }
+
+    .about-body h2 { margin-bottom: 1rem; }
+    .about-body p { color: var(--muted); margin-bottom: 1rem; }
+
+    /* Skills grid */
+    .skills-section { margin-top: 2.5rem; }
+    .skills-section h3 { margin-bottom: 1rem; color: var(--muted); font-weight: 500; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
+
+    .skill-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .skill-group-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 0.6rem;
+      font-family: var(--font-head);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .skill-tag {
+      font-size: 0.82rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* Timeline */
+    .timeline { margin-top: 2rem; }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 1.2rem;
+      padding-bottom: 2rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 90px;
+      top: 8px;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+      margin-left: 10px;
+    }
+    .timeline-item:last-child::before { display: none; }
+
+    .timeline-year {
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 0.2rem;
+      text-align: right;
+      font-weight: 500;
+    }
+
+    .timeline-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      position: absolute;
+      left: 90px;
+      top: 8px;
+      margin-left: 7px;
+    }
+
+    .timeline-content h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-content p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* ═══════════════════════════════
+       PROJECTS PAGE
+    ═══════════════════════════════ */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .project-card:hover {
+      border-color: rgba(124,106,255,0.4);
+      transform: translateY(-2px);
+    }
+
+    .project-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(124,106,255,0.12);
+      border: 1px solid rgba(124,106,255,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .project-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .project-card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      flex: 1;
+      margin-bottom: 1.4rem;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--surface2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .project-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .project-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      border: 1px solid rgba(124,106,255,0.3);
+      transition: background 0.2s;
+    }
+    .project-links a:hover {
+      background: rgba(124,106,255,0.1);
+      color: var(--accent2);
+    }
+
+    /* ═══════════════════════════════
+       CONTACT PAGE
+    ═══════════════════════════════ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    .contact-info h2 { margin-bottom: 0.75rem; }
+    .contact-info p { color: var(--muted); margin-bottom: 2rem; }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .contact-item-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      background: rgba(124,106,255,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .contact-item-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--white);
+    }
+
+    /* ── Contact Form ── */
+    .contact-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .contact-form h3 {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+
+    /* Field groups */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 500px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /* WCAG 1.3.1: Labels associated with inputs */
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* Required indicator */
+    .field label .req {
+      color: #f87171;
+      margin-left: 2px;
+      font-size: 0.8rem;
+    }
+
+    /* Inputs */
+    .field input,
+    .field select,
+    .field textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      padding: 0.65rem 0.9rem;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+
+    .field input:hover,
+    .field select:hover,
+    .field textarea:hover {
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    /* WCAG 1.4.11: Non-text contrast on focus */
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 0;
+      border-color: var(--accent);
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(139,139,167,0.55);
+    }
+
+    .field textarea { resize: vertical; min-height: 130px; }
+
+    /* Error state */
+    .field.error input,
+    .field.error textarea {
+      border-color: #f87171;
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: #f87171;
+      display: none;
+    }
+    .field.error .field-error { display: block; }
+
+    /* Checkbox */
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      width: 18px; height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checkbox-row label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      line-height: 1.5;
+    }
+
+    .checkbox-row label a { font-size: 0.85rem; }
+
+    /* Submit button */
+    .btn-submit {
+      width: 100%;
+      justify-content: center;
+      padding: 0.85rem;
+      font-size: 1rem;
+    }
+
+    /* Success message */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .form-success.show { display: block; }
+
+    .form-success-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .form-success h4 {
+      margin-bottom: 0.5rem;
+    }
+
+    .form-success p { color: var(--muted); font-size: 0.9rem; }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 0;
+      margin-top: 4rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ═══════════════════════════════
+       ANIMATIONS
+    ═══════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-up {
+      animation: fadeUp 0.5s ease both;
+    }
+    .fade-up:nth-child(2) { animation-delay: 0.07s; }
+    .fade-up:nth-child(3) { animation-delay: 0.14s; }
+    .fade-up:nth-child(4) { animation-delay: 0.21s; }
+    .fade-up:nth-child(5) { animation-delay: 0.28s; }
+
+    /* Prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ── Skip Navigation (WCAG 2.4.1) ── -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ══════════════════════════════════════
+       HEADER / PRIMARY NAVIGATION
+  ══════════════════════════════════════ -->
+  <header role="banner">
+    <div class="nav-inner">
+      <!-- Brand as home link -->
+      <a href="#" class="nav-brand" aria-label="Nikhil Siva — home" data-page="home">NS</a>
+
+      <!-- Mobile hamburger -->
+      <button
+        class="nav-toggle"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+        id="nav-toggle-btn"
+      >☰</button>
+
+      <!-- Primary navigation -->
+      <nav id="primary-nav" aria-label="Primary navigation">
+        <ul role="list">
+          <li><a href="#" data-page="home"     aria-current="page">Home</a></li>
+          <li><a href="#" data-page="about"                        >About</a></li>
+          <li><a href="#" data-page="projects"                     >Projects</a></li>
+          <li><a href="#" data-page="contact"                      >Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════ -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- ────────────────────────────
+         PAGE: HOME
+    ──────────────────────────────── -->
+    <article id="page-home" class="page active" aria-label="Home page">
+
+      <section class="hero section container" aria-labelledby="hero-heading">
+        <div class="hero-eyebrow" aria-label="Availability status: Open to work">
+          Open to work
+        </div>
+
+        <h1 id="hero-heading" class="fade-up">
+          Hi, I'm <span>Nikhil Siva</span> —<br />
+          I build things for the web.
+        </h1>
+
+        <p class="hero-desc fade-up">
+          Software developer based in Coimbatore, India. I create clean, accessible,
+          and performant digital experiences using modern web technologies.
+          Let's build something great together.
+        </p>
+
+        <div class="hero-cta fade-up" role="group" aria-label="Primary actions">
+          <a href="#" class="btn btn-primary" data-page="projects" aria-label="View my projects">
+            View Projects
+          </a>
+          <a href="#" class="btn btn-outline" data-page="contact" aria-label="Get in touch with me">
+            Get in Touch
+          </a>
+          <a
+            href="https://www.linkedin.com/in/nikhilsiva457"
+            class="btn btn-outline"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="View my LinkedIn profile (opens in new tab)"
+          >
+            LinkedIn ↗
+          </a>
+        </div>
+
+        <!-- Tech stack row -->
+        <div class="tech-row fade-up" role="list" aria-label="Technologies I work with">
+          <span class="tech-pill" role="listitem">HTML5</span>
+          <span class="tech-pill" role="listitem">CSS3</span>
+          <span class="tech-pill" role="listitem">JavaScript</span>
+          <span class="tech-pill" role="listitem">React</span>
+          <span class="tech-pill" role="listitem">Node.js</span>
+          <span class="tech-pill" role="listitem">Python</span>
+          <span class="tech-pill" role="listitem">SQL</span>
+          <span class="tech-pill" role="listitem">Git</span>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="container section" aria-labelledby="stats-heading">
+        <h2 id="stats-heading" class="visually-hidden">Quick stats</h2>
+        <dl class="stats-bar">
+          <div class="stat-item">
+            <dt class="stat-label">Projects Built</dt>
+            <dd class="stat-num">12+</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Technologies</dt>
+            <dd class="stat-num">15+</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Years Learning</dt>
+            <dd class="stat-num">3+</dd>
+          </div>
+          <div class="stat-item">
+            <dt class="stat-label">Open Source PRs</dt>
+            <dd class="stat-num">8+</dd>
+          </div>
+        </dl>
+      </section>
+
+    </article>
+
+    <!-- ────────────────────────────
+         PAGE: ABOUT
+    ──────────────────────────────── -->
+    <article id="page-about" class="page" aria-label="About me">
+      <section class="section container" aria-labelledby="about-heading">
+
+        <p class="section-label" aria-hidden="true">About</p>
+        <h2 id="about-heading" class="visually-hidden">About Nikhil Siva</h2>
+
+        <div class="about-grid">
+
+          <!-- Sidebar -->
+          <aside aria-label="Profile image and social links">
+            <div class="avatar-block">
+              <div class="avatar-placeholder" role="img" aria-label="Profile photo placeholder for Nikhil Siva">
+                <span class="avatar-initials" aria-hidden="true">NS</span>
+                <p>Add your photo here</p>
+              </div>
+
+              <nav class="social-links" aria-label="Social media profiles">
+                <a
+                  href="https://www.linkedin.com/in/nikhilsiva457"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile (opens in new tab)"
+                >LinkedIn</a>
+                <a
+                  href="https://github.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile (opens in new tab)"
+                >GitHub</a>
+              </nav>
+            </div>
+          </aside>
+
+          <!-- Main bio -->
+          <div class="about-body">
+            <h2>Building with purpose,<br />one commit at a time.</h2>
+
+            <p>
+              I'm Nikhil Siva, a software developer and engineer based in Chennai, India.
+              I'm passionate about crafting reliable, accessible, and well-architected
+              applications that solve real problems.
+            </p>
+            <p>
+              My journey in technology started with curiosity about how websites work —
+              that curiosity has grown into a full-stack skillset spanning front-end interfaces,
+              server-side logic, and database design. I care deeply about the fundamentals:
+              clean code, semantic HTML, inclusive design, and developer experience.
+            </p>
+            <p>
+              When I'm not writing code, you'll find me exploring system design concepts,
+              contributing to open-source projects, or mentoring peers in tech communities.
+            </p>
+
+            <!-- Skills -->
+            <section class="skills-section" aria-labelledby="skills-heading">
+              <h3 id="skills-heading">Technical skills</h3>
+
+              <div class="skill-group" role="list">
+                <p class="skill-group-label" aria-hidden="true">Frontend</p>
+                <div class="skill-tags" role="list" aria-label="Frontend skills">
+                  <span class="skill-tag" role="listitem">HTML5</span>
+                  <span class="skill-tag" role="listitem">CSS3 / SCSS</span>
+                  <span class="skill-tag" role="listitem">JavaScript ES6+</span>
+                  <span class="skill-tag" role="listitem">React</span>
+                  <span class="skill-tag" role="listitem">Tailwind CSS</span>
+                  <span class="skill-tag" role="listitem">Accessibility (WCAG)</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <p class="skill-group-label" aria-hidden="true">Backend & Data</p>
+                <div class="skill-tags" role="list" aria-label="Backend and data skills">
+                  <span class="skill-tag" role="listitem">Node.js</span>
+                  <span class="skill-tag" role="listitem">Express</span>
+                  <span class="skill-tag" role="listitem">Python</span>
+                  <span class="skill-tag" role="listitem">PostgreSQL</span>
+                  <span class="skill-tag" role="listitem">MongoDB</span>
+                  <span class="skill-tag" role="listitem">REST APIs</span>
+                </div>
+              </div>
+
+              <div class="skill-group">
+                <p class="skill-group-label" aria-hidden="true">Tools & Workflow</p>
+                <div class="skill-tags" role="list" aria-label="Tools and workflow skills">
+                  <span class="skill-tag" role="listitem">Git / GitHub</span>
+                  <span class="skill-tag" role="listitem">VS Code</span>
+                  <span class="skill-tag" role="listitem">Linux</span>
+                  <span class="skill-tag" role="listitem">Figma</span>
+                  <span class="skill-tag" role="listitem">Vercel / Netlify</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Timeline -->
+            <section aria-labelledby="timeline-heading" class="timeline">
+              <h3 id="timeline-heading">Experience & education</h3>
+
+              <ol class="timeline" aria-label="Career and education timeline">
+                <li class="timeline-item">
+                  <span class="timeline-year">2024–Present</span>
+                  <div class="timeline-dot" aria-hidden="true"></div>
+                  <div class="timeline-content">
+                    <h4>Software Developer</h4>
+                    <p>Freelance / Open to Opportunities · Chennai, India</p>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-year">2023–2024</span>
+                  <div class="timeline-dot" aria-hidden="true"></div>
+                  <div class="timeline-content">
+                    <h4>Full Stack Development Course</h4>
+                    <p>Advanced web development training — React, Node.js, Databases</p>
+                  </div>
+                </li>
+                <li class="timeline-item">
+                  <span class="timeline-year">2020–2024</span>
+                  <div class="timeline-dot" aria-hidden="true"></div>
+                  <div class="timeline-content">
+                    <h4>B.E. / B.Tech (Engineering)</h4>
+                    <p>Bachelor's Degree · Chennai, India</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+
+          </div>
+        </div>
+      </section>
+    </article>
+
+    <!-- ────────────────────────────
+         PAGE: PROJECTS
+    ──────────────────────────────── -->
+    <article id="page-projects" class="page" aria-label="Projects showcase">
+      <section class="section container" aria-labelledby="projects-heading">
+
+        <p class="section-label" aria-hidden="true">Work</p>
+        <h2 id="projects-heading">Selected Projects</h2>
+        <p style="color:var(--muted); margin-top:0.5rem; max-width:540px;">
+          A curated set of things I've built — from personal experiments to production applications.
+        </p>
+
+        <!-- Project grid -->
+        <div class="projects-grid" role="list">
+
+          <article class="project-card fade-up" role="listitem" aria-labelledby="proj1-title">
+            <div class="project-icon" aria-hidden="true">🛒</div>
+            <h3 id="proj1-title">E-Commerce Platform</h3>
+            <p>
+              Full-stack shopping application with product listings, cart management,
+              user authentication, and Stripe payment integration.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags" aria-label="Technologies used">
+                <span class="project-tag">React</span>
+                <span class="project-tag">Node.js</span>
+                <span class="project-tag">MongoDB</span>
+              </div>
+              <div class="project-links">
+                <a href="#" aria-label="View E-Commerce Platform live demo">Live</a>
+                <a href="#" aria-label="View E-Commerce Platform source code on GitHub">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card fade-up" role="listitem" aria-labelledby="proj2-title">
+            <div class="project-icon" aria-hidden="true">📊</div>
+            <h3 id="proj2-title">Data Dashboard</h3>
+            <p>
+              Interactive analytics dashboard with real-time charts, filterable tables,
+              and CSV export. Built for a student project management system.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags" aria-label="Technologies used">
+                <span class="project-tag">React</span>
+                <span class="project-tag">Chart.js</span>
+                <span class="project-tag">Python</span>
+              </div>
+              <div class="project-links">
+                <a href="#" aria-label="View Data Dashboard live demo">Live</a>
+                <a href="#" aria-label="View Data Dashboard source code on GitHub">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card fade-up" role="listitem" aria-labelledby="proj3-title">
+            <div class="project-icon" aria-hidden="true">🤖</div>
+            <h3 id="proj3-title">AI Chat Assistant</h3>
+            <p>
+              Conversational interface powered by a language model API.
+              Features session memory, markdown rendering, and dark mode support.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags" aria-label="Technologies used">
+                <span class="project-tag">JavaScript</span>
+                <span class="project-tag">REST API</span>
+                <span class="project-tag">CSS3</span>
+              </div>
+              <div class="project-links">
+                <a href="#" aria-label="View AI Chat Assistant live demo">Live</a>
+                <a href="#" aria-label="View AI Chat Assistant source code on GitHub">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card fade-up" role="listitem" aria-labelledby="proj4-title">
+            <div class="project-icon" aria-hidden="true">📋</div>
+            <h3 id="proj4-title">Task Management App</h3>
+            <p>
+              Kanban-style productivity app with drag-and-drop, labels, due dates,
+              and local persistence via IndexedDB.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags" aria-label="Technologies used">
+                <span class="project-tag">React</span>
+                <span class="project-tag">IndexedDB</span>
+                <span class="project-tag">DnD</span>
+              </div>
+              <div class="project-links">
+                <a href="#" aria-label="View Task Management App live demo">Live</a>
+                <a href="#" aria-label="View Task Management App source code on GitHub">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card fade-up" role="listitem" aria-labelledby="proj5-title">
+            <div class="project-icon" aria-hidden="true">🌐</div>
+            <h3 id="proj5-title">Portfolio Website</h3>
+            <p>
+              This very site — a semantic, WCAG-compliant, SEO-optimised personal
+              portfolio built with vanilla HTML, CSS, and JS. No frameworks.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags" aria-label="Technologies used">
+                <span class="project-tag">HTML5</span>
+                <span class="project-tag">CSS3</span>
+                <span class="project-tag">Vanilla JS</span>
+              </div>
+              <div class="project-links">
+                <a href="#" aria-label="View Portfolio source code on GitHub">Code</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card fade-up" role="listitem" aria-labelledby="proj6-title">
+            <div class="project-icon" aria-hidden="true">📰</div>
+            <h3 id="proj6-title">News Aggregator API</h3>
+            <p>
+              RESTful Node.js API that fetches, caches, and categorises headlines
+              from multiple public news sources with rate limiting and JWT auth.
+            </p>
+            <div class="project-footer">
+              <div class="project-tags" aria-label="Technologies used">
+                <span class="project-tag">Node.js</span>
+                <span class="project-tag">Express</span>
+                <span class="project-tag">Redis</span>
+              </div>
+              <div class="project-links">
+                <a href="#" aria-label="View News Aggregator API source code on GitHub">Code</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+    </article>
+
+    <!-- ────────────────────────────
+         PAGE: CONTACT
+    ──────────────────────────────── -->
+    <article id="page-contact" class="page" aria-label="Contact page">
+      <section class="section container" aria-labelledby="contact-heading">
+
+        <p class="section-label" aria-hidden="true">Get in touch</p>
+        <h2 id="contact-heading" class="visually-hidden">Contact Nikhil Siva</h2>
+
+        <div class="contact-grid">
+
+          <!-- Left: info -->
+          <div class="contact-info">
+            <h2>Let's work together.</h2>
+            <p>
+              Whether you have a project in mind, a job opportunity, or just want to say hello —
+              my inbox is always open. I'll try to get back to you within 24 hours.
+            </p>
+
+            <address>
+              <ul class="contact-items" aria-label="Contact information" style="list-style:none;">
+                <li class="contact-item">
+                  <span class="contact-item-icon" aria-hidden="true">✉️</span>
+                  <div>
+                    <span class="contact-item-label">Email</span>
+                    <a class="contact-item-value" href="mailto:nikhil@example.com">nikhil@example.com</a>
+                  </div>
+                </li>
+                <li class="contact-item">
+                  <span class="contact-item-icon" aria-hidden="true">📍</span>
+                  <div>
+                    <span class="contact-item-label">Location</span>
+                    <span class="contact-item-value">Chennai, Tamil Nadu, India</span>
+                  </div>
+                </li>
+                <li class="contact-item">
+                  <span class="contact-item-icon" aria-hidden="true">💼</span>
+                  <div>
+                    <span class="contact-item-label">LinkedIn</span>
+                    <a
+                      class="contact-item-value"
+                      href="https://www.linkedin.com/in/nikhilsiva457"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn profile for nikhilsiva457 (opens in new tab)"
+                    >linkedin.com/in/nikhilsiva457</a>
+                  </div>
+                </li>
+              </ul>
+            </address>
+          </div>
+
+          <!-- Right: form -->
+          <div>
+            <section
+              class="contact-form"
+              aria-labelledby="form-heading"
+            >
+              <h3 id="form-heading">Send a message</h3>
+
+              <!-- Success message (hidden until submit) -->
+              <div
+                class="form-success"
+                id="form-success"
+                role="alert"
+                aria-live="polite"
+                aria-atomic="true"
+              >
+                <span class="form-success-icon" aria-hidden="true">✅</span>
+                <h4>Message sent!</h4>
+                <p>Thank you, Nikhil will get back to you shortly.</p>
+              </div>
+
+              <!-- Actual form -->
+              <form
+                id="contact-form"
+                novalidate
+                aria-label="Contact form"
+                autocomplete="on"
+              >
+                <!-- Row: Name + Email -->
+                <div class="form-row">
+                  <div class="field" id="field-name">
+                    <label for="name">
+                      Name <span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      autocomplete="name"
+                      placeholder="Your full name"
+                      required
+                      aria-required="true"
+                      aria-describedby="name-error"
+                    />
+                    <span
+                      class="field-error"
+                      id="name-error"
+                      role="alert"
+                    >Please enter your name.</span>
+                  </div>
+
+                  <div class="field" id="field-email">
+                    <label for="email">
+                      Email <span class="req" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="you@example.com"
+                      required
+                      aria-required="true"
+                      aria-describedby="email-error"
+                    />
+                    <span
+                      class="field-error"
+                      id="email-error"
+                      role="alert"
+                    >Please enter a valid email address.</span>
+                  </div>
+                </div>
+
+                <!-- Subject -->
+                <div class="field" id="field-subject">
+                  <label for="subject">Subject</label>
+                  <select id="subject" name="subject" autocomplete="off">
+                    <option value="">Select a topic…</option>
+                    <option value="job">Job Opportunity</option>
+                    <option value="freelance">Freelance Project</option>
+                    <option value="collab">Collaboration</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+
+                <!-- Message -->
+                <div class="field" id="field-message">
+                  <label for="message">
+                    Message <span class="req" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    placeholder="What would you like to discuss?"
+                    required
+                    aria-required="true"
+                    aria-describedby="message-error"
+                  ></textarea>
+                  <span
+                    class="field-error"
+                    id="message-error"
+                    role="alert"
+                  >Please enter a message.</span>
+                </div>
+
+                <!-- Consent checkbox -->
+                <div class="checkbox-row">
+                  <input
+                    type="checkbox"
+                    id="consent"
+                    name="consent"
+                    required
+                    aria-required="true"
+                    aria-describedby="consent-error"
+                  />
+                  <label for="consent">
+                    I agree that this information may be used to respond to my inquiry.
+                    <a href="#" aria-label="Read privacy policy">Privacy policy</a>.
+                    <span class="field-error" id="consent-error" role="alert" style="display:block; margin-top:0.2rem;">You must accept the privacy policy.</span>
+                  </label>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn btn-primary btn-submit"
+                  aria-label="Send your message to Nikhil Siva"
+                >
+                  Send Message →
+                </button>
+
+              </form>
+            </section>
+          </div>
+
+        </div>
+      </section>
+    </article>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <p class="footer-copy">
+        <span aria-hidden="true">©</span> <span id="footer-year"></span> Nikhil Siva.
+        Built with semantic HTML5 &amp; WCAG accessibility.
+      </p>
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#" data-page="home">Home</a>
+        <a href="#" data-page="about">About</a>
+        <a href="#" data-page="projects">Projects</a>
+        <a href="#" data-page="contact">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════
+       SCRIPTS
+  ══════════════════════════════════════ -->
+  <script>
+    /* ── SPA page routing ── */
+    const pages = document.querySelectorAll('.page');
+    const navLinks = document.querySelectorAll('[data-page]');
+
+    function showPage(name) {
+      pages.forEach(p => {
+        const isTarget = p.id === 'page-' + name;
+        p.classList.toggle('active', isTarget);
+        p.hidden = !isTarget;
+      });
+
+      navLinks.forEach(link => {
+        const isCurrent = link.dataset.page === name;
+        link.setAttribute('aria-current', isCurrent ? 'page' : 'false');
+      });
+
+      /* Move focus to main for screen readers (WCAG 2.4.3) */
+      const main = document.getElementById('main-content');
+      main.focus();
+
+      /* Close mobile nav */
+      const nav = document.getElementById('primary-nav');
+      const toggle = document.getElementById('nav-toggle-btn');
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-page]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        showPage(link.dataset.page);
+      });
+    });
+
+    /* ── Mobile nav toggle ── */
+    const navToggle = document.getElementById('nav-toggle-btn');
+    navToggle.addEventListener('click', () => {
+      const nav = document.getElementById('primary-nav');
+      const isOpen = nav.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen.toString());
+    });
+
+    /* ── Footer year ── */
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    /* ── Contact form validation ── */
+    const form = document.getElementById('contact-form');
+    if (form) {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+
+        let valid = true;
+
+        /* Validate name */
+        const nameField = document.getElementById('field-name');
+        const nameInput = document.getElementById('name');
+        if (!nameInput.value.trim()) {
+          nameField.classList.add('error');
+          valid = false;
+        } else {
+          nameField.classList.remove('error');
+        }
+
+        /* Validate email */
+        const emailField = document.getElementById('field-email');
+        const emailInput = document.getElementById('email');
+        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRe.test(emailInput.value.trim())) {
+          emailField.classList.add('error');
+          valid = false;
+        } else {
+          emailField.classList.remove('error');
+        }
+
+        /* Validate message */
+        const msgField = document.getElementById('field-message');
+        const msgInput = document.getElementById('message');
+        if (!msgInput.value.trim()) {
+          msgField.classList.add('error');
+          valid = false;
+        } else {
+          msgField.classList.remove('error');
+        }
+
+        /* Validate consent */
+        const consent = document.getElementById('consent');
+        const consentErr = document.getElementById('consent-error');
+        if (!consent.checked) {
+          consentErr.style.display = 'block';
+          valid = false;
+        } else {
+          consentErr.style.display = 'none';
+        }
+
+        /* On success */
+        if (valid) {
+          form.style.display = 'none';
+          const success = document.getElementById('form-success');
+          success.classList.add('show');
+          success.focus(); /* Notify screen readers (aria-live) */
+        } else {
+          /* Focus first error field */
+          const firstError = form.querySelector('.field.error input, .field.error textarea');
+          if (firstError) firstError.focus();
+        }
+      });
+
+      /* Live validation on blur */
+      ['name', 'email', 'message'].forEach(id => {
+        const input = document.getElementById(id);
+        input.addEventListener('blur', () => {
+          const field = document.getElementById('field-' + id);
+          if (input.value.trim()) field.classList.remove('error');
+        });
+      });
+    }
+
+    /* ── Initialise: hide all non-home pages ── */
+    pages.forEach(p => {
+      if (!p.classList.contains('active')) p.hidden = true;
+    });
+  </script>
+</body>
+</html>
